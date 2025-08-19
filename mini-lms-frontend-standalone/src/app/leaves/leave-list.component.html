@@ -1,0 +1,19 @@
+<h2>Leave Requests</h2>
+<table border="1" width="100%">
+  <tr>
+    <th>ID</th>
+    <th>Employee</th>
+    <th>From</th>
+    <th>To</th>
+    <th>Reason</th>
+    <th>Status</th>
+  </tr>
+  <tr *ngFor="let leave of leaves">
+    <td>{{ leave.id }}</td>
+    <td>{{ leave.employee?.id }}</td>
+    <td>{{ leave.startDate }}</td>
+    <td>{{ leave.endDate }}</td>
+    <td>{{ leave.reason }}</td>
+    <td>{{ leave.status }}</td>
+  </tr>
+</table>

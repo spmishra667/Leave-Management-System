@@ -1,0 +1,35 @@
+<div class="card p-3">
+  <h3 class="mb-3">Add Employee</h3>
+
+  <form #f="ngForm" (ngSubmit)="submit(f)">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input class="form-control" name="name" [(ngModel)]="model.name" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input class="form-control" type="email" name="email" [(ngModel)]="model.email" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Department</label>
+        <input class="form-control" name="department" [(ngModel)]="model.department" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Joining Date</label>
+        <input class="form-control" type="date" name="joiningDate" [(ngModel)]="model.joiningDate" required>
+      </div>
+    </div>
+
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-primary" type="submit" [disabled]="saving || f.invalid">
+        {{ saving ? 'Saving...' : 'Save' }}
+      </button>
+      <button class="btn btn-outline-secondary" type="button" (click)="f.resetForm(); message=''">Reset</button>
+    </div>
+
+    <div class="mt-2" *ngIf="message">
+      <small>{{ message }}</small>
+    </div>
+  </form>
+</div>

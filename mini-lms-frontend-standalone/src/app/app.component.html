@@ -1,0 +1,61 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" routerLink="/">Mini LMS</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+
+          <!-- Leaves Dropdown -->
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="leavesDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Leaves
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="leavesDropdown">
+              <li><a class="dropdown-item" routerLink="/apply">Apply Leave</a></li>
+              <li><a class="dropdown-item" routerLink="/leaves">Leaves List</a></li>
+            </ul>
+          </li>
+
+          <!-- Employee Dropdown -->
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="employeeDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Employees
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="employeeDropdown">
+              <li><a class="dropdown-item" routerLink="/employee-add">Add Employee</a></li>
+              <li><a class="dropdown-item" routerLink="/employees">Employee List</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container mt-4">
+  <router-outlet></router-outlet>
+</main>

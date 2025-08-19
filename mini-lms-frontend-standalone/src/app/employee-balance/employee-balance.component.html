@@ -1,0 +1,22 @@
+<div class="card p-3">
+  <h3 class="mb-3">Employee Leave Balance</h3>
+
+  <div class="row g-2 align-items-end">
+    <div class="col-auto">
+      <label class="form-label">Employee ID</label>
+      <input class="form-control" type="number" [(ngModel)]="employeeId" placeholder="e.g. 1">
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-primary" (click)="fetch()" [disabled]="loading">Check</button>
+    </div>
+  </div>
+
+  <div class="mt-3" *ngIf="loading">Loading...</div>
+  <div class="mt-3 text-danger" *ngIf="error">{{ error }}</div>
+
+  <div class="mt-3" *ngIf="result">
+    <div class="alert alert-success mb-0">
+      Employee #{{ result.employeeId }} → Balance: <strong>{{ result.leaveBalance }}</strong> days
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="container mt-4">
+  <h3>Apply Leave</h3>
+  <form (ngSubmit)="applyLeave()" #leaveForm="ngForm">
+
+    <!-- Employee Dropdown -->
+    <div class="mb-3">
+      <label for="empId" class="form-label">Employee</label>
+      <select
+        id="empId"
+        class="form-select"
+        [(ngModel)]="leave.empId"
+        name="empId"
+        required>
+        <option value="" disabled selected>-- Select Employee --</option>
+        <option *ngFor="let emp of employees" [value]="emp.id">
+          {{ emp.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- From Date -->
+    <div class="mb-3">
+      <label for="fromDate" class="form-label">From Date</label>
+      <input
+        type="date"
+        id="fromDate"
+        class="form-control"
+        [(ngModel)]="leave.fromDate"
+        name="fromDate"
+        required />
+    </div>
+
+    <!-- To Date -->
+    <div class="mb-3">
+      <label for="toDate" class="form-label">To Date</label>
+      <input
+        type="date"
+        id="toDate"
+        class="form-control"
+        [(ngModel)]="leave.toDate"
+        name="toDate"
+        required />
+    </div>
+
+    <!-- Reason -->
+    <div class="mb-3">
+      <label for="reason" class="form-label">Reason</label>
+      <textarea
+        id="reason"
+        class="form-control"
+        [(ngModel)]="leave.reason"
+        name="reason"
+        rows="3"
+        required>
+      </textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Apply Leave</button>
+  </form>
+</div>
